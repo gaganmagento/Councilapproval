@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-64 bg-white shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out fixed lg:relative z-30 h-full">
+    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+      <div class="flex items-center space-x-3">
+        <img src="../logo.svg" alt="Logo" class="h-8 w-8">
+        <span class="font-bold text-blue-800 text-sm">Employee Portal</span>
+      </div>
+      <button id="sidebar-close" class="lg:hidden text-gray-500 hover:text-gray-700">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mt-4">
+      <div class="px-4 space-y-2">
+        <a href="dashboard.html" class="flex items-center space-x-3 text-blue-800 bg-blue-50 font-semibold py-3 px-4 rounded-lg">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="projects.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-folder"></i>
+          <span>Projects</span>
+        </a>
+        <a href="create-project.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-plus-circle"></i>
+          <span>Create Project</span>
+        </a>
+        <a href="profile.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="../login.html" class="flex items-center space-x-3 text-orange-500 hover:text-orange-600 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+  
+  <!-- Overlay for mobile -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden hidden"></div>
+  
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col lg:ml-0">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-4">
+        <div class="flex items-center space-x-4">
+          <button id="sidebar-toggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <h1 class="text-2xl sm:text-3xl font-bold text-blue-800">Dashboard</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="hidden sm:block">
+            <span class="text-sm text-gray-500">Welcome,</span>
+            <span class="font-semibold text-gray-700">John Doe</span>
+          </div>
+          <div class="relative">
+            <button class="flex items-center space-x-2 text-gray-700 hover:text-gray-900 focus:outline-none">
+              <div class="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center">
+                <span class="text-white text-sm font-medium">JD</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6">
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6">
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Total Projects</p>
+              <p class="text-3xl font-bold text-blue-800">12</p>
+            </div>
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+              <i class="fas fa-folder text-blue-600 text-xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Completed</p>
+              <p class="text-3xl font-bold text-green-500">8</p>
+            </div>
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+              <i class="fas fa-check-circle text-green-600 text-xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Pending</p>
+              <p class="text-3xl font-bold text-orange-500">4</p>
+            </div>
+            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+              <i class="fas fa-clock text-orange-600 text-xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-600">This Month</p>
+              <p class="text-3xl font-bold text-blue-800">3</p>
+            </div>
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+              <i class="fas fa-calendar text-blue-600 text-xl"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="mb-6">
+        <div class="flex space-x-1 bg-gray-100 p-1 rounded-lg w-fit">
+          <button class="px-4 py-2 rounded-md bg-white text-blue-800 font-semibold shadow-sm">All Projects</button>
+          <button class="px-4 py-2 rounded-md text-gray-600 hover:text-blue-800 font-semibold transition-colors">My Reports</button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 mb-6 border border-gray-100">
+        <div class="flex flex-col sm:flex-row gap-4">
+          <div class="flex-1">
+            <div class="relative">
+              <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+              <input type="text" placeholder="Search projects..." class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            </div>
+          </div>
+          <div class="sm:w-48">
+            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option>All Status</option>
+              <option>Pending</option>
+              <option>Completed</option>
+              <option>In Progress</option>
+            </select>
+          </div>
+          <button class="bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-900 transition-colors">
+            <i class="fas fa-filter mr-2"></i>
+            Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-gray-200">
+          <h3 class="text-lg font-semibold text-gray-900">Recent Projects</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Project</th>
+                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Client</th>
+                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <tr class="hover:bg-gray-50">
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-file-alt text-blue-600"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-900">PPA-001</span>
+                  </div>
+                </td>
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900">Jane Smith</td>
+                <td class="px-4 sm:px-6 py-4 text-sm text-gray-900">123 Main St, Sydney</td>
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                  <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                    Completed
+                  </span>
+                </td>
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-09-25</td>
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                  <a href="project-detail.html?id=001" class="text-blue-600 hover:text-blue-900">View</a>
+                  <a href="edit-project.html?id=001" class="text-green-600 hover:text-green-900">Edit</a>
+                  <a href="report.pdf" class="text-orange-600 hover:text-orange-900">Download</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-file-alt text-orange-600"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-900">PPA-002</span>
+                  </div>
+                </td>
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900">Robert Johnson</td>
+                <td class="px-4 sm:px-6 py-4 text-sm text-gray-900">456 Park Ave, Sydney</td>
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                  <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-800">
+                    Pending
+                  </span>
+                </td>
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-09-20</td>
+                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                  <a href="project-detail.html?id=002" class="text-blue-600 hover:text-blue-900">View</a>
+                  <a href="edit-project.html?id=002" class="text-green-600 hover:text-green-900">Edit</a>
+                  <a href="report.pdf" class="text-orange-600 hover:text-orange-900">Download</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4 sm:px-6 py-4 border-t border-gray-200">
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-gray-700">
+              Showing <span class="font-medium">1</span> to <span class="font-medium">2</span> of <span class="font-medium">12</span> results
+            </p>
+            <div class="flex space-x-2">
+              <button class="px-3 py-1 text-sm bg-gray-200 text-gray-600 rounded-md hover:bg-gray-300">Previous</button>
+              <button class="px-3 py-1 text-sm bg-blue-800 text-white rounded-md hover:bg-blue-900">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Sidebar toggle functionality
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebarClose = document.getElementById('sidebar-close');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      sidebarOverlay.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      sidebarOverlay.classList.add('hidden');
+    }
+
+    sidebarToggle.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar when clicking on main content on mobile
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth < 1024) {
+        if (!sidebar.contains(e.target) && !sidebarToggle.contains(e.target)) {
+          closeSidebar();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

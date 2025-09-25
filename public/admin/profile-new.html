@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Sidebar Container -->
+  <div id="admin-sidebar"></div>
+  
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-w-0">
+    <!-- Header Container -->
+    <div id="admin-header"></div>
+    
+    <!-- Page Content -->
+    <div class="flex-1 p-8">
+      <div class="max-w-4xl mx-auto">
+        <!-- Profile Form -->
+        <div class="bg-white rounded-2xl shadow-md p-8">
+          <div class="flex items-center mb-8">
+            <div class="h-20 w-20 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-6">
+              AU
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-800">Admin User</h2>
+              <p class="text-gray-600">Administrator</p>
+              <p class="text-sm text-green-600">Active since September 2025</p>
+            </div>
+          </div>
+
+          <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+              <input type="text" value="Admin" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+              <input type="text" value="User" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+              <input type="email" value="admin@council-approval.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+              <input type="tel" value="0400 999 999" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent">
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+              <input type="text" value="456 Park Ave, Sydney, NSW 2000" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Department</label>
+              <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <option>Administration</option>
+                <option>Management</option>
+                <option>Operations</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+              <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <option>Super Admin</option>
+                <option>Admin</option>
+                <option>Manager</option>
+              </select>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="md:col-span-2 flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200">
+              <button type="submit" class="bg-green-500 text-white px-8 py-3 rounded-xl font-semibold shadow-md hover:bg-green-600 transition-colors inline-flex items-center justify-center">
+                <i class="fas fa-save mr-2"></i>
+                Update Profile
+              </button>
+              <button type="button" class="bg-blue-500 text-white px-8 py-3 rounded-xl font-semibold shadow-md hover:bg-blue-600 transition-colors inline-flex items-center justify-center">
+                <i class="fas fa-key mr-2"></i>
+                Change Password
+              </button>
+              <a href="dashboard.html" class="bg-gray-300 text-gray-700 px-8 py-3 rounded-xl font-semibold shadow-md hover:bg-gray-400 transition-colors inline-flex items-center justify-center">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Back to Dashboard
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="bg-white rounded-2xl shadow-md p-8 mt-8">
+          <h3 class="text-xl font-bold text-gray-800 mb-6">Account Settings</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div>
+                <h4 class="font-semibold text-gray-800">Two-Factor Authentication</h4>
+                <p class="text-sm text-gray-600">Add extra security to your account</p>
+              </div>
+              <button class="bg-green-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-600 transition-colors">
+                Enable
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div>
+                <h4 class="font-semibold text-gray-800">Email Notifications</h4>
+                <p class="text-sm text-gray-600">Receive updates via email</p>
+              </div>
+              <button class="bg-orange-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-orange-600 transition-colors">
+                Enabled
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div>
+                <h4 class="font-semibold text-gray-800">Session Timeout</h4>
+                <p class="text-sm text-gray-600">Auto logout after inactivity</p>
+              </div>
+              <span class="text-sm font-medium text-gray-700">30 minutes</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div>
+                <h4 class="font-semibold text-gray-800">Data Export</h4>
+                <p class="text-sm text-gray-600">Download your data</p>
+              </div>
+              <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-600 transition-colors">
+                Export
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Load Admin Layout -->
+  <script src="./components/admin-layout.js"></script>
+</body>
+</html>

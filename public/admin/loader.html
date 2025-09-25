@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regenerating Report | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+  <div class="bg-white shadow-lg rounded-2xl p-8 max-w-md w-full mx-4">
+    <div class="text-center">
+      <!-- Logo -->
+      <img src="../logo.svg" alt="Logo" class="h-12 w-12 mx-auto mb-4">
+      
+      <!-- Spinning loader -->
+      <div class="relative mx-auto mb-6 w-20 h-20">
+        <div class="absolute inset-0 rounded-full border-4 border-green-200"></div>
+        <div class="absolute inset-0 rounded-full border-t-4 border-green-600 animate-spin"></div>
+        <div class="absolute inset-2 rounded-full border-2 border-blue-200"></div>
+        <div class="absolute inset-2 rounded-full border-t-2 border-blue-500 animate-spin" style="animation-direction: reverse; animation-duration: 1.5s;"></div>
+      </div>
+      
+      <!-- Status messages -->
+      <div id="loader-msg" class="text-lg font-semibold text-green-600 mb-2 min-h-[1.5rem]">Initializing AI Engine...</div>
+      <div id="progress-bar" class="w-full bg-gray-200 rounded-full h-2 mb-4">
+        <div id="progress-fill" class="bg-gradient-to-r from-green-600 to-blue-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+      </div>
+      <p class="text-gray-600 text-sm mb-4">Regenerating Preliminary Planning Assessment report</p>
+      
+      <!-- Project details if available -->
+      <div id="project-info" class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg hidden">
+        <div class="font-medium mb-1">Processing:</div>
+        <div id="project-details"></div>
+      </div>
+
+      <!-- Admin specific info -->
+      <div class="text-xs text-green-600 bg-green-50 p-3 rounded-lg mt-4">
+        <i class="fas fa-shield-alt mr-1"></i>
+        <span class="font-medium">Admin Mode:</span> Enhanced analysis with full compliance check
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Get URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const aiPrompt = urlParams.get('prompt');
+    const projectId = urlParams.get('id') || '001';
+    
+    // Show project details if available
+    if (aiPrompt) {
+      document.getElementById('project-info').classList.remove('hidden');
+      document.getElementById('project-details').textContent = aiPrompt;
+    }
+
+    // Enhanced loader messages for admin regeneration
+    const messages = [
+      { text: "Initializing AI Engine...", progress: 8 },
+      { text: "Loading existing project data...", progress: 15 },
+      { text: "Validating updated property information...", progress: 25 },
+      { text: "Fetching latest zoning updates from NSW Planning Portal...", progress: 40 },
+      { text: "Cross-referencing council planning database...", progress: 55 },
+      { text: "Analyzing updated development compliance...", progress: 70 },
+      { text: "Processing enhanced AI recommendations...", progress: 85 },
+      { text: "Compiling updated comprehensive report...", progress: 95 },
+      { text: "Finalizing regenerated PDF document...", progress: 100 }
+    ];
+    
+    let messageIndex = 0;
+    const loaderMsg = document.getElementById('loader-msg');
+    const progressFill = document.getElementById('progress-fill');
+    
+    function updateProgress() {
+      if (messageIndex < messages.length) {
+        const currentMessage = messages[messageIndex];
+        loaderMsg.textContent = currentMessage.text;
+        progressFill.style.width = currentMessage.progress + '%';
+        messageIndex++;
+      }
+    }
+    
+    // Update progress every 1 second
+    const progressInterval = setInterval(updateProgress, 1000);
+    
+    // Redirect to report preview after 9 seconds
+    setTimeout(() => {
+      clearInterval(progressInterval);
+      const redirectPrompt = aiPrompt || 'admin-updated-project-report';
+      window.location.href = `report-preview.html?ai-prompt=${encodeURIComponent(redirectPrompt)}&id=${projectId}&updated=true`;
+    }, 9000);
+    
+    // Start immediately
+    updateProgress();
+  </script>
+</body>
+</html>

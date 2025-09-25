@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md rounded-r-2xl flex flex-col py-8 px-4">
+      <div class="flex items-center gap-2 mb-8">
+        <img src="/logo.png" alt="Logo" class="h-8 rounded-xl">
+        <span class="font-bold text-green-500">Admin Panel</span>
+      </div>
+      <nav class="flex flex-col gap-4">
+        <a href="/admin/dashboard.html" class="text-green-500 font-semibold">Dashboard</a>
+        <a href="/admin/employees.html" class="text-green-500 font-semibold">Employee Mgmt</a>
+        <a href="/admin/projects.html" class="text-green-500 font-semibold">Project Mgmt</a>
+        <a href="/admin/profile.html" class="text-green-500 font-semibold">Profile</a>
+        <a href="/login.html" class="text-orange-500 font-semibold">Logout</a>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+      <header class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-green-500">Profile</h1>
+        <div class="flex items-center gap-4">
+          <span class="font-semibold text-gray-700">Admin User</span>
+          <a href="/login.html" class="bg-orange-500 text-white px-4 py-2 rounded-2xl shadow-md font-semibold hover:bg-orange-600 transition">Logout</a>
+        </div>
+      </header>
+      <form action="/admin/profile.html" method="get" class="bg-white p-8 rounded-2xl shadow-md grid grid-cols-1 md:grid-cols-2 gap-6">
+        <input type="text" name="firstname" placeholder="First Name" value="Admin" class="w-full mb-2 px-4 py-2 rounded-xl border border-gray-300">
+        <input type="text" name="lastname" placeholder="Last Name" value="User" class="w-full mb-2 px-4 py-2 rounded-xl border border-gray-300">
+        <input type="email" name="email" placeholder="Email" value="admin@email.com" class="w-full mb-2 px-4 py-2 rounded-xl border border-gray-300">
+        <input type="tel" name="phone" placeholder="Phone" value="0400 999 999" class="w-full mb-2 px-4 py-2 rounded-xl border border-gray-300">
+        <input type="text" name="address" placeholder="Address" value="456 Park Ave, Sydney" class="w-full mb-2 px-4 py-2 rounded-xl border border-gray-300">
+        <select name="gender" class="w-full mb-2 px-4 py-2 rounded-xl border border-gray-300">
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <div class="col-span-1 md:col-span-2 flex gap-4 justify-end mt-4">
+          <button type="submit" class="bg-green-500 text-white px-6 py-2 rounded-2xl font-semibold shadow-md hover:bg-green-600 transition">Update</button>
+          <a href="/admin/dashboard.html" class="bg-gray-300 text-green-500 px-6 py-2 rounded-2xl font-semibold shadow-md hover:bg-gray-400 transition">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

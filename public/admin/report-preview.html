@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Report Preview | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Sidebar Container -->
+  <div id="admin-sidebar"></div>
+  
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-w-0">
+    <!-- Header Container -->
+    <div id="admin-header"></div>
+    
+    <!-- Page Content -->
+    <div class="flex-1 p-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Breadcrumb -->
+        <nav class="flex mb-6" aria-label="Breadcrumb">
+          <ol class="inline-flex items-center space-x-1 md:space-x-3">
+            <li class="inline-flex items-center">
+              <a href="dashboard.html" class="text-gray-700 hover:text-green-600 inline-flex items-center">
+                <i class="fas fa-home mr-2"></i>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <div class="flex items-center">
+                <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                <a href="projects.html" class="text-gray-700 hover:text-green-600">Projects</a>
+              </div>
+            </li>
+            <li aria-current="page">
+              <div class="flex items-center">
+                <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                <span class="text-gray-500">AI Report Preview</span>
+              </div>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Success Message -->
+        <div class="bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-xl mb-8 flex items-center">
+          <i class="fas fa-check-circle text-2xl mr-4"></i>
+          <div>
+            <h3 class="font-semibold text-lg">Report Generated Successfully!</h3>
+            <p class="text-green-600">Your AI-powered Preliminary Planning Assessment report has been completed.</p>
+          </div>
+        </div>
+
+        <!-- Report Preview -->
+        <div class="bg-white rounded-2xl shadow-md mb-8">
+          <!-- Report Header -->
+          <div class="bg-gradient-to-r from-green-600 to-blue-600 text-white p-6 rounded-t-2xl">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-2xl font-bold flex items-center">
+                  <i class="fas fa-file-alt mr-3"></i>
+                  Preliminary Planning Assessment Report
+                </h2>
+                <p class="text-green-100 mt-2">Generated on <span id="report-date"></span></p>
+                <div id="project-info" class="mt-2 text-green-100 text-sm"></div>
+              </div>
+              <div class="text-right">
+                <div class="bg-white bg-opacity-20 rounded-lg p-3">
+                  <div class="text-sm opacity-90">Report ID</div>
+                  <div class="font-bold" id="report-id">RPT-001</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Report Content Preview -->
+          <div class="p-6">
+            <div class="max-h-96 overflow-y-auto border-2 border-gray-200 rounded-xl p-6">
+              <div class="prose max-w-none">
+                <h3 class="text-xl font-semibold text-green-600 mb-4 flex items-center">
+                  <i class="fas fa-chart-line mr-2"></i>
+                  Executive Summary
+                </h3>
+                <p class="text-gray-700 mb-6" id="executive-summary">
+                  Based on comprehensive AI analysis utilizing current NSW planning instruments and local council requirements, this assessment provides detailed recommendations for the proposed development. The analysis incorporates zoning compliance, building envelope requirements, and relevant development controls.
+                </p>
+                
+                <h3 class="text-xl font-semibold text-green-600 mb-4 flex items-center">
+                  <i class="fas fa-building mr-2"></i>
+                  Property Analysis
+                </h3>
+                <div class="bg-gray-50 p-4 rounded-xl mb-6">
+                  <div id="property-details" class="text-gray-700">
+                    <p class="mb-3"><strong>Address:</strong> <span id="property-address">Loading...</span></p>
+                    <p class="mb-3"><strong>Development Type:</strong> <span id="development-type">Loading...</span></p>
+                    <p class="mb-3"><strong>Primary Focus:</strong> <span id="focus-area">Loading...</span></p>
+                    <p><strong>AI Analysis:</strong> Comprehensive compliance assessment completed with recommendations for approval pathway.</p>
+                  </div>
+                </div>
+                
+                <h3 class="text-xl font-semibold text-green-600 mb-4 flex items-center">
+                  <i class="fas fa-balance-scale mr-2"></i>
+                  Compliance Assessment
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                  <div class="bg-green-50 p-4 rounded-xl border border-green-200">
+                    <h4 class="font-semibold text-green-700 mb-2">✓ Compliant Areas</h4>
+                    <ul class="text-sm text-green-600 space-y-1">
+                      <li>• Zoning requirements met</li>
+                      <li>• Building setbacks adequate</li>
+                      <li>• Height restrictions complied</li>
+                    </ul>
+                  </div>
+                  <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200">
+                    <h4 class="font-semibold text-yellow-700 mb-2">⚠ Areas for Review</h4>
+                    <ul class="text-sm text-yellow-600 space-y-1">
+                      <li>• Parking requirements verification</li>
+                      <li>• Landscape plan needed</li>
+                      <li>• Heritage consultation recommended</li>
+                    </ul>
+                  </div>
+                </div>
+                
+                <h3 class="text-xl font-semibold text-green-600 mb-4 flex items-center">
+                  <i class="fas fa-lightbulb mr-2"></i>
+                  AI Recommendations
+                </h3>
+                <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+                  <p id="ai-recommendations" class="text-blue-700">
+                    The AI analysis recommends proceeding with a Development Application (DA) pathway. Consider engaging with council pre-lodgement services to discuss specific design elements and ensure compliance with local character requirements.
+                  </p>
+                </div>
+                
+                <div class="text-center text-gray-500 text-sm mt-8 pt-4 border-t">
+                  This report was generated using advanced AI analysis of NSW planning frameworks and local council requirements. For official advice, consult with a qualified planning professional.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Actions -->
+        <div class="bg-white rounded-2xl shadow-md p-8 mb-8">
+          <h3 class="text-xl font-bold text-green-600 mb-6">Report Actions</h3>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Refine Report -->
+            <div>
+              <h4 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-edit mr-2 text-blue-600"></i>
+                Refine Report
+              </h4>
+              <p class="text-gray-600 mb-4">Provide additional context or specific requirements to regenerate an enhanced report.</p>
+              <textarea id="ai-prompt" rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent mb-4" placeholder="Enter specific requirements, additional context, or areas to focus on..."></textarea>
+              <button id="regenerate-btn" class="w-full bg-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-md hover:bg-blue-600 transition-colors inline-flex items-center justify-center">
+                <i class="fas fa-sync mr-2"></i>
+                Regenerate Report
+              </button>
+            </div>
+
+            <!-- Download & Share -->
+            <div>
+              <h4 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-download mr-2 text-green-600"></i>
+                Download & Share
+              </h4>
+              <p class="text-gray-600 mb-6">Download the report in your preferred format or share with stakeholders.</p>
+              <div class="space-y-3">
+                <a href="#" id="download-pdf" class="w-full bg-green-500 text-white px-6 py-3 rounded-xl font-semibold shadow-md hover:bg-green-600 transition-colors inline-flex items-center justify-center">
+                  <i class="fas fa-file-pdf mr-2"></i>
+                  Download PDF Report
+                </a>
+                <a href="#" id="download-docx" class="w-full bg-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-md hover:bg-blue-600 transition-colors inline-flex items-center justify-center">
+                  <i class="fas fa-file-word mr-2"></i>
+                  Download Word Document
+                </a>
+                <button id="share-email" class="w-full bg-purple-500 text-white px-6 py-3 rounded-xl font-semibold shadow-md hover:bg-purple-600 transition-colors inline-flex items-center justify-center">
+                  <i class="fas fa-envelope mr-2"></i>
+                  Email to Client
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Actions -->
+        <div class="bg-white rounded-2xl shadow-md p-8">
+          <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+            <div class="flex space-x-4">
+              <a href="projects.html" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-xl font-semibold shadow-md hover:bg-gray-400 transition-colors inline-flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Back to Projects
+              </a>
+              <a href="#" id="view-project" class="bg-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-md hover:bg-blue-600 transition-colors inline-flex items-center">
+                <i class="fas fa-eye mr-2"></i>
+                View Project Details
+              </a>
+            </div>
+            <div class="flex space-x-4">
+              <a href="create-project.html" class="bg-green-500 text-white px-6 py-3 rounded-xl font-semibold shadow-md hover:bg-green-600 transition-colors inline-flex items-center">
+                <i class="fas fa-plus mr-2"></i>
+                Create New Project
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Load Admin Layout -->
+  <script src="./components/admin-layout.js"></script>
+  
+  <!-- Report Preview Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const aiPrompt = urlParams.get('ai-prompt');
+      const projectId = urlParams.get('id') || '001';
+      const isUpdated = urlParams.get('updated') === 'true';
+
+      // Set report date
+      const now = new Date();
+      document.getElementById('report-date').textContent = now.toLocaleDateString('en-AU', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      // Set report ID based on project ID
+      document.getElementById('report-id').textContent = `RPT-${projectId}`;
+
+      // Update project info if available
+      if (aiPrompt) {
+        document.getElementById('project-info').innerHTML = `<strong>Custom Analysis:</strong> ${aiPrompt}`;
+        document.getElementById('ai-prompt').value = aiPrompt;
+      }
+
+      // Update navigation link
+      document.getElementById('view-project').href = `project-detail.html?id=${projectId}`;
+
+      // Sample project data
+      const projectData = {
+        '001': {
+          address: '123 Main St, Sydney',
+          type: 'Granny Flat Development',
+          focus: 'Zoning Compliance'
+        },
+        '002': {
+          address: '456 Park Ave, Sydney', 
+          type: 'Home Renovation',
+          focus: 'Building Height Restrictions'
+        }
+      };
+
+      const project = projectData[projectId] || projectData['001'];
+      document.getElementById('property-address').textContent = project.address;
+      document.getElementById('development-type').textContent = project.type;
+      document.getElementById('focus-area').textContent = project.focus;
+
+      // Show updated message if this is a regenerated report
+      if (isUpdated) {
+        const successMsg = document.querySelector('.bg-green-100');
+        successMsg.innerHTML = `
+          <i class="fas fa-sync text-2xl mr-4"></i>
+          <div>
+            <h3 class="font-semibold text-lg">Report Updated Successfully!</h3>
+            <p class="text-green-600">Your AI-powered report has been regenerated with the latest updates.</p>
+          </div>
+        `;
+      }
+
+      // Regenerate button functionality
+      document.getElementById('regenerate-btn').addEventListener('click', function() {
+        const customPrompt = document.getElementById('ai-prompt').value.trim();
+        if (!customPrompt) {
+          alert('Please enter specific requirements to regenerate the report.');
+          return;
+        }
+
+        // Show loading state
+        this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Regenerating...';
+        this.disabled = true;
+
+        // Redirect to loader
+        const loaderParams = new URLSearchParams({
+          id: projectId,
+          prompt: customPrompt
+        });
+        
+        setTimeout(() => {
+          window.location.href = `loader.html?${loaderParams.toString()}`;
+        }, 1000);
+      });
+
+      // Download buttons
+      document.getElementById('download-pdf').addEventListener('click', function(e) {
+        e.preventDefault();
+        // Simulate download
+        this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Preparing PDF...';
+        setTimeout(() => {
+          alert('PDF download would start here');
+          this.innerHTML = '<i class="fas fa-file-pdf mr-2"></i>Download PDF Report';
+        }, 1500);
+      });
+
+      document.getElementById('download-docx').addEventListener('click', function(e) {
+        e.preventDefault();
+        // Simulate download
+        this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Preparing Document...';
+        setTimeout(() => {
+          alert('Word document download would start here');
+          this.innerHTML = '<i class="fas fa-file-word mr-2"></i>Download Word Document';
+        }, 1500);
+      });
+
+      // Email button
+      document.getElementById('share-email').addEventListener('click', function() {
+        this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+        setTimeout(() => {
+          alert('Email sent to client successfully!');
+          this.innerHTML = '<i class="fas fa-envelope mr-2"></i>Email to Client';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

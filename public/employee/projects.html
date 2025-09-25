@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Listing | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-64 bg-white shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out fixed lg:relative z-30 h-full">
+    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+      <div class="flex items-center space-x-3">
+        <img src="../logo.svg" alt="Logo" class="h-8 w-8">
+        <span class="font-bold text-blue-800 text-sm">Employee Portal</span>
+      </div>
+      <button id="sidebar-close" class="lg:hidden text-gray-500 hover:text-gray-700">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mt-4">
+      <div class="px-4 space-y-2">
+        <a href="dashboard.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="projects.html" class="flex items-center space-x-3 text-blue-800 bg-blue-50 font-semibold py-3 px-4 rounded-lg">
+          <i class="fas fa-folder"></i>
+          <span>Projects</span>
+        </a>
+        <a href="create-project.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-plus-circle"></i>
+          <span>Create Project</span>
+        </a>
+        <a href="profile.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="../login.html" class="flex items-center space-x-3 text-orange-500 hover:text-orange-600 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+  
+  <!-- Overlay for mobile -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden hidden"></div>
+  
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-w-0">
+    <!-- Header with hamburger menu -->
+    <header class="bg-white shadow-sm p-4 flex items-center justify-between border-b border-gray-200">
+      <div class="flex items-center space-x-4">
+        <button id="sidebar-toggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+        <h1 class="text-3xl font-bold text-blue-800">Project Listing</h1>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="hidden sm:block">
+          <span class="text-sm text-gray-500">Welcome,</span>
+          <span class="font-semibold text-gray-700">John Doe</span>
+        </div>
+        <div class="relative">
+          <button class="flex items-center space-x-2 text-gray-700 hover:text-gray-900 focus:outline-none">
+            <div class="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center">
+              <span class="text-white text-sm font-medium">JD</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Content -->
+    <div class="flex-1 p-8">
+      <!-- Table (reused) -->
+      <div class="overflow-x-auto">
+        <table class="min-w-full bg-white rounded-2xl shadow-md">
+          <thead class="bg-blue-800 text-white">
+            <tr>
+              <th class="py-3 px-4 text-left">Project ID</th>
+              <th class="py-3 px-4 text-left">Date</th>
+              <th class="py-3 px-4 text-left">Client Info</th>
+              <th class="py-3 px-4 text-left">Property Address</th>
+              <th class="py-3 px-4 text-left">Status</th>
+              <th class="py-3 px-4 text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b">
+              <td class="py-2 px-4">PPA-001</td>
+              <td class="py-2 px-4">2025-09-25</td>
+              <td class="py-2 px-4">Jane Smith</td>
+              <td class="py-2 px-4">123 Main St, Sydney</td>
+              <td class="py-2 px-4"><span class="bg-green-100 text-green-700 px-2 py-1 rounded">Completed</span></td>
+              <td class="py-2 px-4 flex gap-2">
+                <a href="project-detail.html?id=001" class="bg-blue-800 text-white px-3 py-1 rounded-xl text-sm">View</a>
+                <a href="edit-project.html?id=001" class="bg-green-500 text-white px-3 py-1 rounded-xl text-sm">Edit</a>
+                <a href="#" class="bg-orange-500 text-white px-3 py-1 rounded-xl text-sm">Delete</a>
+                <a href="report.pdf" class="bg-gray-300 text-blue-800 px-3 py-1 rounded-xl text-sm">Download</a>
+              </td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-2 px-4">PPA-002</td>
+              <td class="py-2 px-4">2025-09-20</td>
+              <td class="py-2 px-4">John Doe</td>
+              <td class="py-2 px-4">456 Park Ave, Sydney</td>
+              <td class="py-2 px-4"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded">Pending</span></td>
+              <td class="py-2 px-4 flex gap-2">
+                <a href="project-detail.html?id=002" class="bg-blue-800 text-white px-3 py-1 rounded-xl text-sm">View</a>
+                <a href="edit-project.html?id=002" class="bg-green-500 text-white px-3 py-1 rounded-xl text-sm">Edit</a>
+                <a href="#" class="bg-orange-500 text-white px-3 py-1 rounded-xl text-sm">Delete</a>
+                <a href="report.pdf" class="bg-gray-300 text-blue-800 px-3 py-1 rounded-xl text-sm">Download</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    // Sidebar toggle functionality
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarClose = document.getElementById('sidebar-close');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      sidebarOverlay.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      sidebarOverlay.classList.add('hidden');
+    }
+
+    sidebarToggle.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar when clicking on main content on mobile
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth < 1024) {
+        if (!sidebar.contains(e.target) && !sidebarToggle.contains(e.target)) {
+          closeSidebar();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

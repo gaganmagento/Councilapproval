@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Council Approval Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Loader -->
+  <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+    <div class="text-center">
+      <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-green-500 mx-auto"></div>
+      <p class="mt-4 text-gray-600 font-semibold">Loading Settings...</p>
+    </div>
+  </div>
+
+  <!-- Sidebar Container -->
+  <div id="admin-sidebar"></div>
+  
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-w-0" id="app" style="display: none;">
+    <!-- Header Container -->
+    <div id="admin-header"></div>
+    
+    <!-- Page Content -->
+    <div class="flex-1 p-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Page Header -->
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold text-gray-900">Settings</h1>
+          <p class="text-gray-600">Configure AI services, API keys, and system settings</p>
+        </div>
+
+        <!-- Settings Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+          <!-- AI Service Configuration -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center mb-6">
+              <i class="fas fa-robot text-green-500 text-xl mr-3"></i>
+              <h2 class="text-xl font-bold text-gray-800">AI Service Configuration</h2>
+            </div>
+            
+            <!-- OpenAI Settings -->
+            <div class="mb-6">
+              <div class="flex items-center justify-between mb-3">
+                <label class="text-sm font-semibold text-gray-700">OpenAI Integration</label>
+                <div class="flex items-center">
+                  <input type="checkbox" id="openai-toggle" class="mr-2 rounded border-gray-300 text-green-500 focus:ring-green-500">
+                  <span class="text-sm text-gray-600">Enabled</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label for="openai-api-key" class="block text-sm font-medium text-gray-700 mb-1">API Key</label>
+                  <div class="relative">
+                    <input type="password" id="openai-api-key" placeholder="sk-..." 
+                           class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    <button type="button" id="toggle-openai-key" class="absolute right-2 top-2.5 text-gray-400 hover:text-gray-600">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label for="openai-model" class="block text-sm font-medium text-gray-700 mb-1">Model</label>
+                  <select id="openai-model" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    <option value="gpt-4">GPT-4</option>
+                    <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                    <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="openai-max-tokens" class="block text-sm font-medium text-gray-700 mb-1">Max Tokens</label>
+                  <input type="number" id="openai-max-tokens" value="4000" min="100" max="8000"
+                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+              </div>
+            </div>
+
+            <!-- Anthropic Settings -->
+            <div class="mb-6">
+              <div class="flex items-center justify-between mb-3">
+                <label class="text-sm font-semibold text-gray-700">Anthropic Integration</label>
+                <div class="flex items-center">
+                  <input type="checkbox" id="anthropic-toggle" class="mr-2 rounded border-gray-300 text-green-500 focus:ring-green-500">
+                  <span class="text-sm text-gray-600">Enabled</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label for="anthropic-api-key" class="block text-sm font-medium text-gray-700 mb-1">API Key</label>
+                  <div class="relative">
+                    <input type="password" id="anthropic-api-key" placeholder="sk-ant-..." 
+                           class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    <button type="button" id="toggle-anthropic-key" class="absolute right-2 top-2.5 text-gray-400 hover:text-gray-600">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label for="anthropic-model" class="block text-sm font-medium text-gray-700 mb-1">Model</label>
+                  <select id="anthropic-model" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    <option value="claude-3-opus">Claude 3 Opus</option>
+                    <option value="claude-3-sonnet">Claude 3 Sonnet</option>
+                    <option value="claude-3-haiku">Claude 3 Haiku</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="anthropic-max-tokens" class="block text-sm font-medium text-gray-700 mb-1">Max Tokens</label>
+                  <input type="number" id="anthropic-max-tokens" value="4000" min="100" max="8000"
+                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+              </div>
+            </div>
+
+            <!-- Test Connection -->
+            <div class="border-t pt-4">
+              <button id="test-connection" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+                <i class="fas fa-plug mr-2"></i>Test API Connections
+              </button>
+              <div id="connection-status" class="mt-3 text-sm"></div>
+            </div>
+          </div>
+
+          <!-- System Settings -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center mb-6">
+              <i class="fas fa-cogs text-green-500 text-xl mr-3"></i>
+              <h2 class="text-xl font-bold text-gray-800">System Settings</h2>
+            </div>
+            
+            <!-- Feature Toggles -->
+            <div class="space-y-4 mb-6">
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div>
+                  <h3 class="font-semibold text-gray-800">Auto Report Generation</h3>
+                  <p class="text-sm text-gray-600">Automatically generate reports when projects are submitted</p>
+                </div>
+                <input type="checkbox" id="auto-report-toggle" checked 
+                       class="rounded border-gray-300 text-green-500 focus:ring-green-500">
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div>
+                  <h3 class="font-semibold text-gray-800">Email Notifications</h3>
+                  <p class="text-sm text-gray-600">Send email alerts for project status changes</p>
+                </div>
+                <input type="checkbox" id="email-notifications-toggle" checked 
+                       class="rounded border-gray-300 text-green-500 focus:ring-green-500">
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div>
+                  <h3 class="font-semibold text-gray-800">Advanced Analytics</h3>
+                  <p class="text-sm text-gray-600">Enable detailed usage analytics and reporting</p>
+                </div>
+                <input type="checkbox" id="analytics-toggle" checked 
+                       class="rounded border-gray-300 text-green-500 focus:ring-green-500">
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div>
+                  <h3 class="font-semibold text-gray-800">Data Retention</h3>
+                  <p class="text-sm text-gray-600">Automatically archive old projects and reports</p>
+                </div>
+                <input type="checkbox" id="data-retention-toggle" 
+                       class="rounded border-gray-300 text-green-500 focus:ring-green-500">
+              </div>
+            </div>
+
+            <!-- System Configuration -->
+            <div class="space-y-4">
+              <div>
+                <label for="session-timeout" class="block text-sm font-medium text-gray-700 mb-1">Session Timeout (minutes)</label>
+                <input type="number" id="session-timeout" value="60" min="15" max="480"
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+              </div>
+              
+              <div>
+                <label for="max-file-size" class="block text-sm font-medium text-gray-700 mb-1">Max File Upload Size (MB)</label>
+                <input type="number" id="max-file-size" value="50" min="1" max="500"
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+              </div>
+              
+              <div>
+                <label for="backup-frequency" class="block text-sm font-medium text-gray-700 mb-1">Backup Frequency</label>
+                <select id="backup-frequency" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save Settings Button -->
+        <div class="mt-8 flex justify-end">
+          <button id="save-settings" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+            <i class="fas fa-save mr-2"></i>Save Settings
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="components/admin-layout.js"></script>
+  <script>
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeAdminLayout('settings');
+      
+      // Hide loader and show content
+      setTimeout(() => {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+      }, 500);
+      
+      // API Key visibility toggles
+      document.getElementById('toggle-openai-key').addEventListener('click', function() {
+        const input = document.getElementById('openai-api-key');
+        const icon = this.querySelector('i');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.className = 'fas fa-eye-slash';
+        } else {
+          input.type = 'password';
+          icon.className = 'fas fa-eye';
+        }
+      });
+      
+      document.getElementById('toggle-anthropic-key').addEventListener('click', function() {
+        const input = document.getElementById('anthropic-api-key');
+        const icon = this.querySelector('i');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.className = 'fas fa-eye-slash';
+        } else {
+          input.type = 'password';
+          icon.className = 'fas fa-eye';
+        }
+      });
+      
+      // Test API connections
+      document.getElementById('test-connection').addEventListener('click', function() {
+        const statusDiv = document.getElementById('connection-status');
+        const button = this;
+        
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Testing...';
+        
+        // Simulate API test
+        setTimeout(() => {
+          statusDiv.innerHTML = `
+            <div class="space-y-2">
+              <div class="flex items-center text-green-600">
+                <i class="fas fa-check-circle mr-2"></i>
+                <span>OpenAI: Connected successfully</span>
+              </div>
+              <div class="flex items-center text-green-600">
+                <i class="fas fa-check-circle mr-2"></i>
+                <span>Anthropic: Connected successfully</span>
+              </div>
+            </div>
+          `;
+          
+          button.disabled = false;
+          button.innerHTML = '<i class="fas fa-plug mr-2"></i>Test API Connections';
+        }, 2000);
+      });
+      
+      // Save settings
+      document.getElementById('save-settings').addEventListener('click', function() {
+        const button = this;
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+        
+        // Simulate save
+        setTimeout(() => {
+          // Show success message
+          const successDiv = document.createElement('div');
+          successDiv.className = 'fixed top-4 right-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-lg z-50';
+          successDiv.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Settings saved successfully!';
+          document.body.appendChild(successDiv);
+          
+          // Remove success message after 3 seconds
+          setTimeout(() => {
+            successDiv.remove();
+          }, 3000);
+          
+          button.disabled = false;
+          button.innerHTML = '<i class="fas fa-save mr-2"></i>Save Settings';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

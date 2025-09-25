@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Logs - Council Approval Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Loader -->
+  <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+    <div class="text-center">
+      <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-green-500 mx-auto"></div>
+      <p class="mt-4 text-gray-600 font-semibold">Loading System Logs...</p>
+    </div>
+  </div>
+
+  <!-- Sidebar Container -->
+  <div id="admin-sidebar"></div>
+  
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-w-0" id="app" style="display: none;">
+    <!-- Header Container -->
+    <div id="admin-header"></div>
+    
+    <!-- Page Content -->
+    <div class="flex-1 p-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Page Header -->
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold text-gray-900">System Logs</h1>
+          <p class="text-gray-600">Monitor system activity and user actions</p>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+            <!-- Search -->
+            <div>
+              <label for="search-logs" class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+              <div class="relative">
+                <input type="text" id="search-logs" placeholder="Search logs..."
+                       class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+              </div>
+            </div>
+            
+            <!-- Action Filter -->
+            <div>
+              <label for="action-filter" class="block text-sm font-medium text-gray-700 mb-1">Action</label>
+              <select id="action-filter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <option value="">All Actions</option>
+                <option value="login">Login</option>
+                <option value="logout">Logout</option>
+                <option value="create">Create</option>
+                <option value="edit">Edit</option>
+                <option value="delete">Delete</option>
+                <option value="approve">Approve</option>
+                <option value="reject">Reject</option>
+                <option value="report_generated">Report Generated</option>
+              </select>
+            </div>
+            
+            <!-- Date Filter -->
+            <div>
+              <label for="date-filter" class="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
+              <select id="date-filter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <option value="today">Today</option>
+                <option value="week">Last 7 Days</option>
+                <option value="month">Last 30 Days</option>
+                <option value="quarter">Last 90 Days</option>
+                <option value="all">All Time</option>
+              </select>
+            </div>
+            
+            <!-- Level Filter -->
+            <div>
+              <label for="level-filter" class="block text-sm font-medium text-gray-700 mb-1">Level</label>
+              <select id="level-filter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <option value="">All Levels</option>
+                <option value="info">Info</option>
+                <option value="warning">Warning</option>
+                <option value="error">Error</option>
+                <option value="critical">Critical</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Filter Actions -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="apply-filters" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+              <i class="fas fa-filter mr-2"></i>Apply Filters
+            </button>
+            <button id="clear-filters" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+              <i class="fas fa-times mr-2"></i>Clear Filters
+            </button>
+            <button id="export-logs" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+              <i class="fas fa-download mr-2"></i>Export CSV
+            </button>
+            <button id="refresh-logs" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+              <i class="fas fa-sync-alt mr-2"></i>Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Logs Table -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-bold text-gray-800">Activity Logs</h2>
+              <span id="log-count" class="text-sm text-gray-600">Showing 1-50 of 247 entries</span>
+            </div>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="timestamp">
+                    Timestamp <i class="fas fa-sort ml-1"></i>
+                  </th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="level">
+                    Level <i class="fas fa-sort ml-1"></i>
+                  </th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="employee">
+                    Employee <i class="fas fa-sort ml-1"></i>
+                  </th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="action">
+                    Action <i class="fas fa-sort ml-1"></i>
+                  </th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Details
+                  </th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Project/Report ID
+                  </th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    IP Address
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="logs-table-body" class="bg-white divide-y divide-gray-200">
+                <!-- Log entries will be populated here -->
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Pagination -->
+          <div class="px-6 py-3 border-t border-gray-200 bg-gray-50">
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-gray-700">
+                Showing <span id="page-start">1</span> to <span id="page-end">50</span> of <span id="total-entries">247</span> entries
+              </div>
+              <div class="flex space-x-2">
+                <button id="prev-page" class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                  <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <span class="px-3 py-2 text-sm bg-green-500 text-white rounded-lg">Page 1 of 5</span>
+                <button id="next-page" class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                  Next <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="components/admin-layout.js"></script>
+  <script>
+    // Sample log data
+    const sampleLogs = [
+      {
+        timestamp: '2024-01-15 14:32:15',
+        level: 'info',
+        employee: 'John Smith',
+        action: 'login',
+        details: 'User logged in successfully',
+        projectId: '',
+        ipAddress: '192.168.1.100'
+      },
+      {
+        timestamp: '2024-01-15 14:28:42',
+        level: 'info',
+        employee: 'Sarah Johnson',
+        action: 'create',
+        details: 'New project created: Downtown Revitalization',
+        projectId: 'PRJ-2024-001',
+        ipAddress: '192.168.1.105'
+      },
+      {
+        timestamp: '2024-01-15 14:25:18',
+        level: 'info',
+        employee: 'Mike Chen',
+        action: 'report_generated',
+        details: 'AI report generated for project review',
+        projectId: 'PRJ-2024-001',
+        ipAddress: '192.168.1.110'
+      },
+      {
+        timestamp: '2024-01-15 14:20:33',
+        level: 'warning',
+        employee: 'Lisa Davis',
+        action: 'edit',
+        details: 'Project status modified - approval required',
+        projectId: 'PRJ-2024-002',
+        ipAddress: '192.168.1.115'
+      },
+      {
+        timestamp: '2024-01-15 14:15:07',
+        level: 'error',
+        employee: 'System',
+        action: 'report_generated',
+        details: 'AI API rate limit exceeded - retry scheduled',
+        projectId: 'PRJ-2024-003',
+        ipAddress: 'N/A'
+      },
+      {
+        timestamp: '2024-01-15 14:10:22',
+        level: 'info',
+        employee: 'Tom Wilson',
+        action: 'approve',
+        details: 'Project approved for next phase',
+        projectId: 'PRJ-2024-004',
+        ipAddress: '192.168.1.120'
+      },
+      {
+        timestamp: '2024-01-15 14:05:45',
+        level: 'info',
+        employee: 'Admin',
+        action: 'delete',
+        details: 'Archived old project data',
+        projectId: 'PRJ-2023-150',
+        ipAddress: '192.168.1.1'
+      }
+    ];
+
+    let currentLogs = [...sampleLogs];
+    let currentPage = 1;
+    const logsPerPage = 50;
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeAdminLayout('logs');
+      
+      // Hide loader and show content
+      setTimeout(() => {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        renderLogs();
+      }, 500);
+      
+      // Event listeners
+      document.getElementById('apply-filters').addEventListener('click', applyFilters);
+      document.getElementById('clear-filters').addEventListener('click', clearFilters);
+      document.getElementById('export-logs').addEventListener('click', exportLogs);
+      document.getElementById('refresh-logs').addEventListener('click', refreshLogs);
+      document.getElementById('search-logs').addEventListener('input', applyFilters);
+      
+      // Sort functionality
+      document.querySelectorAll('[data-sort]').forEach(header => {
+        header.addEventListener('click', () => sortLogs(header.dataset.sort));
+      });
+    });
+
+    function renderLogs() {
+      const tbody = document.getElementById('logs-table-body');
+      tbody.innerHTML = '';
+      
+      currentLogs.forEach(log => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-gray-50';
+        
+        const levelColor = {
+          'info': 'text-blue-600 bg-blue-100',
+          'warning': 'text-yellow-600 bg-yellow-100',
+          'error': 'text-red-600 bg-red-100',
+          'critical': 'text-purple-600 bg-purple-100'
+        }[log.level] || 'text-gray-600 bg-gray-100';
+        
+        row.innerHTML = `
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${log.timestamp}</td>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${levelColor}">
+              ${log.level.toUpperCase()}
+            </span>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${log.employee}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${log.action}</td>
+          <td class="px-6 py-4 text-sm text-gray-900">${log.details}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+            ${log.projectId ? `<span class="text-blue-600 font-mono">${log.projectId}</span>` : '-'}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-mono">${log.ipAddress}</td>
+        `;
+        
+        tbody.appendChild(row);
+      });
+      
+      updatePagination();
+    }
+
+    function applyFilters() {
+      const search = document.getElementById('search-logs').value.toLowerCase();
+      const action = document.getElementById('action-filter').value;
+      const level = document.getElementById('level-filter').value;
+      const dateRange = document.getElementById('date-filter').value;
+      
+      currentLogs = sampleLogs.filter(log => {
+        const matchesSearch = !search || 
+          log.employee.toLowerCase().includes(search) ||
+          log.action.toLowerCase().includes(search) ||
+          log.details.toLowerCase().includes(search) ||
+          log.projectId.toLowerCase().includes(search);
+          
+        const matchesAction = !action || log.action === action;
+        const matchesLevel = !level || log.level === level;
+        
+        // Simple date filtering (would be more complex in real implementation)
+        const matchesDate = true; // Simplified for demo
+        
+        return matchesSearch && matchesAction && matchesLevel && matchesDate;
+      });
+      
+      currentPage = 1;
+      renderLogs();
+    }
+
+    function clearFilters() {
+      document.getElementById('search-logs').value = '';
+      document.getElementById('action-filter').value = '';
+      document.getElementById('level-filter').value = '';
+      document.getElementById('date-filter').value = 'today';
+      
+      currentLogs = [...sampleLogs];
+      currentPage = 1;
+      renderLogs();
+    }
+
+    function sortLogs(field) {
+      currentLogs.sort((a, b) => {
+        let aVal = a[field] || '';
+        let bVal = b[field] || '';
+        
+        if (field === 'timestamp') {
+          aVal = new Date(aVal);
+          bVal = new Date(bVal);
+        }
+        
+        return aVal > bVal ? -1 : 1;
+      });
+      
+      renderLogs();
+    }
+
+    function exportLogs() {
+      const button = document.getElementById('export-logs');
+      button.disabled = true;
+      button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Exporting...';
+      
+      setTimeout(() => {
+        // Simulate CSV export
+        const csvContent = 'data:text/csv;charset=utf-8,' + 
+          'Timestamp,Level,Employee,Action,Details,Project ID,IP Address\n' +
+          currentLogs.map(log => 
+            `"${log.timestamp}","${log.level}","${log.employee}","${log.action}","${log.details}","${log.projectId}","${log.ipAddress}"`
+          ).join('\n');
+        
+        const link = document.createElement('a');
+        link.href = encodeURI(csvContent);
+        link.download = `system_logs_${new Date().toISOString().split('T')[0]}.csv`;
+        link.click();
+        
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-download mr-2"></i>Export CSV';
+      }, 1000);
+    }
+
+    function refreshLogs() {
+      const button = document.getElementById('refresh-logs');
+      const icon = button.querySelector('i');
+      icon.classList.add('fa-spin');
+      
+      setTimeout(() => {
+        // Simulate refresh
+        renderLogs();
+        icon.classList.remove('fa-spin');
+      }, 1000);
+    }
+
+    function updatePagination() {
+      document.getElementById('log-count').textContent = `Showing 1-${Math.min(currentLogs.length, logsPerPage)} of ${currentLogs.length} entries`;
+      document.getElementById('total-entries').textContent = currentLogs.length;
+    }
+  </script>
+</body>
+</html>

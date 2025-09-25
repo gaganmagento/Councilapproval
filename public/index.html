@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Council Approval AI-PPA System</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white shadow-lg border-b-2 border-blue-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-4">
+          <img src="logo.svg" alt="Council Approval Logo" class="h-10 w-auto">
+          <div class="hidden sm:block">
+            <h1 class="text-xl font-bold text-blue-800">Council Approval AI-PPA</h1>
+          </div>
+        </div>
+        <nav class="hidden md:flex space-x-6">
+          <a href="login.html" class="text-blue-800 font-semibold hover:text-orange-500 transition-colors duration-200">Login</a>
+          <a href="employee/dashboard.html" class="text-blue-800 font-semibold hover:text-orange-500 transition-colors duration-200">Employee Portal</a>
+          <a href="admin/dashboard.html" class="text-blue-800 font-semibold hover:text-orange-500 transition-colors duration-200">Admin Portal</a>
+        </nav>
+        <!-- Mobile menu button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-button" class="text-blue-800 hover:text-orange-500 focus:outline-none">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="space-y-2">
+          <a href="login.html" class="block text-blue-800 font-semibold hover:text-orange-500 py-2 transition-colors duration-200">Login</a>
+          <a href="employee/dashboard.html" class="block text-blue-800 font-semibold hover:text-orange-500 py-2 transition-colors duration-200">Employee Portal</a>
+          <a href="admin/dashboard.html" class="block text-blue-800 font-semibold hover:text-orange-500 py-2 transition-colors duration-200">Admin Portal</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 pt-8 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-4xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-blue-800 mb-6">
+          Welcome to Council Approval 
+          <span class="text-orange-500">AI-PPA System</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-600 mb-8 leading-relaxed">
+          Streamline your council approval process with AI-powered Preliminary Planning Assessment (PPA). 
+          Secure, fast, and easy for employees and admins.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-2xl mx-auto">
+          <a href="login.html" 
+             class="inline-block px-8 py-4 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-center"
+             style="background-color: #f97316; border: 2px solid #f97316;">
+             Login
+          </a>
+          <a href="employee/dashboard.html" 
+             class="inline-block px-8 py-4 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-center"
+             style="background-color: #1e3a8a; border: 2px solid #1e3a8a;">
+             Employee Portal
+          </a>
+          <a href="admin/dashboard.html" 
+             class="inline-block px-8 py-4 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-center"
+             style="background-color: #10b981; border: 2px solid #10b981;">
+             Admin Portal
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p>&copy; 2025 Council Approval Group. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <script>
+    // Mobile menu toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

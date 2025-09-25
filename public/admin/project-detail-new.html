@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Sidebar Container -->
+  <div id="admin-sidebar"></div>
+  
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-w-0">
+    <!-- Header Container -->
+    <div id="admin-header"></div>
+    
+    <!-- Page Content -->
+    <div class="flex-1 p-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Breadcrumb -->
+        <nav class="flex mb-6" aria-label="Breadcrumb">
+          <ol class="inline-flex items-center space-x-1 md:space-x-3">
+            <li class="inline-flex items-center">
+              <a href="dashboard.html" class="text-gray-700 hover:text-green-600 inline-flex items-center">
+                <i class="fas fa-home mr-2"></i>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <div class="flex items-center">
+                <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                <a href="projects.html" class="text-gray-700 hover:text-green-600">Projects</a>
+              </div>
+            </li>
+            <li aria-current="page">
+              <div class="flex items-center">
+                <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                <span class="text-gray-500" id="project-breadcrumb">Project Details</span>
+              </div>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Project Header -->
+        <div class="bg-white rounded-2xl shadow-md p-6 mb-8">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+            <div>
+              <h1 class="text-2xl font-bold text-green-600 mb-2" id="project-title">Project Details</h1>
+              <div class="flex items-center space-x-4">
+                <span class="text-sm text-gray-500">Project ID: <span class="font-medium" id="project-id">Loading...</span></span>
+                <span class="text-sm text-gray-500">Created: <span class="font-medium" id="project-date">Loading...</span></span>
+                <div id="project-status-badge"></div>
+              </div>
+            </div>
+            <div class="mt-4 md:mt-0">
+              <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+                <a href="#" id="edit-project-btn" class="bg-blue-500 text-white px-4 py-2 rounded-xl font-semibold shadow-md hover:bg-blue-600 transition-colors inline-flex items-center justify-center">
+                  <i class="fas fa-edit mr-2"></i>
+                  Edit Project
+                </a>
+                <button id="delete-project-btn" class="bg-red-500 text-white px-4 py-2 rounded-xl font-semibold shadow-md hover:bg-red-600 transition-colors inline-flex items-center justify-center">
+                  <i class="fas fa-trash mr-2"></i>
+                  Delete Project
+                </button>
+                <a href="#" id="download-report-btn" class="bg-green-500 text-white px-4 py-2 rounded-xl font-semibold shadow-md hover:bg-green-600 transition-colors inline-flex items-center justify-center">
+                  <i class="fas fa-download mr-2"></i>
+                  Download Report
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Information Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <!-- Property Information -->
+          <div class="bg-white rounded-2xl shadow-md p-6">
+            <h2 class="text-xl font-bold text-green-600 mb-6 flex items-center">
+              <i class="fas fa-building mr-3"></i>
+              Property Information
+            </h2>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-1">Property Address</label>
+                <p class="text-gray-900 bg-gray-50 p-3 rounded-xl" id="property-address">Loading...</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-1">Development Description</label>
+                <p class="text-gray-900 bg-gray-50 p-3 rounded-xl" id="development-desc">Loading...</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-1">Focus Area</label>
+                <p class="text-gray-900 bg-gray-50 p-3 rounded-xl" id="focus-area">Loading...</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-1">Additional Notes</label>
+                <p class="text-gray-900 bg-gray-50 p-3 rounded-xl" id="project-notes">Loading...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client Information -->
+          <div class="bg-white rounded-2xl shadow-md p-6">
+            <h2 class="text-xl font-bold text-green-600 mb-6 flex items-center">
+              <i class="fas fa-user mr-3"></i>
+              Client Information
+            </h2>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-1">Client Name</label>
+                <p class="text-gray-900 bg-gray-50 p-3 rounded-xl" id="client-name">Loading...</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-1">Email Address</label>
+                <p class="text-gray-900 bg-gray-50 p-3 rounded-xl" id="client-email">Loading...</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-1">Phone Number</label>
+                <p class="text-gray-900 bg-gray-50 p-3 rounded-xl" id="client-phone">Loading...</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-1">Assigned Employee</label>
+                <div class="bg-gray-50 p-3 rounded-xl">
+                  <div class="flex items-center" id="assigned-employee">
+                    <div class="h-10 w-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold mr-3">
+                      <span id="employee-initials">-</span>
+                    </div>
+                    <div>
+                      <p class="font-medium text-gray-900" id="employee-name">Loading...</p>
+                      <p class="text-sm text-gray-600" id="employee-email">Loading...</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Timeline -->
+        <div class="bg-white rounded-2xl shadow-md p-6">
+          <h2 class="text-xl font-bold text-green-600 mb-6 flex items-center">
+            <i class="fas fa-timeline mr-3"></i>
+            Project Timeline
+          </h2>
+          <div class="space-y-4">
+            <div class="flex items-center space-x-4">
+              <div class="h-3 w-3 bg-green-500 rounded-full"></div>
+              <div>
+                <p class="font-medium text-gray-900">Project Created</p>
+                <p class="text-sm text-gray-600" id="timeline-created">Loading...</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4" id="timeline-progress">
+              <div class="h-3 w-3 bg-yellow-400 rounded-full"></div>
+              <div>
+                <p class="font-medium text-gray-900">In Progress</p>
+                <p class="text-sm text-gray-600">AI analysis and report generation</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4" id="timeline-completed" style="display: none;">
+              <div class="h-3 w-3 bg-green-500 rounded-full"></div>
+              <div>
+                <p class="font-medium text-gray-900">Completed</p>
+                <p class="text-sm text-gray-600">Report generated and delivered</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Load Admin Layout -->
+  <script src="./components/admin-layout.js"></script>
+  
+  <!-- Project Detail Script -->
+  <script>
+    // Project data (in real app, this would come from backend API)
+    const projectData = {
+      '001': {
+        id: 'PPA-001',
+        title: 'Granny Flat Development - 123 Main St',
+        status: 'Completed',
+        address: '123 Main St, Sydney',
+        development: 'New Granny Flat',
+        focus: 'Zoning',
+        notes: 'Near park, easy access to public transport',
+        client: 'Jane Smith',
+        clientEmail: 'jane.smith@email.com',
+        clientPhone: '0400 111 222',
+        employeeName: 'John Doe',
+        employeeEmail: 'john.doe@council.com',
+        employeeInitials: 'JD',
+        date: 'September 25, 2025'
+      },
+      '002': {
+        id: 'PPA-002', 
+        title: 'Renovation Project - 456 Park Ave',
+        status: 'Pending',
+        address: '456 Park Ave, Sydney',
+        development: 'Home Renovation',
+        focus: 'Building Height',
+        notes: 'Corner lot, heritage area considerations',
+        client: 'John Doe',
+        clientEmail: 'john.doe@email.com', 
+        clientPhone: '0400 000 000',
+        employeeName: 'Jane Smith',
+        employeeEmail: 'jane.smith@council.com',
+        employeeInitials: 'JS',
+        date: 'September 20, 2025'
+      }
+    };
+
+    // Load project data when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get project ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const projectId = urlParams.get('id') || '001';
+      const project = projectData[projectId] || projectData['001'];
+
+      // Update page content
+      document.getElementById('project-breadcrumb').textContent = project.id;
+      document.getElementById('project-title').textContent = project.title;
+      document.getElementById('project-id').textContent = project.id;
+      document.getElementById('project-date').textContent = project.date;
+      
+      // Update status badge
+      const statusBadge = document.getElementById('project-status-badge');
+      if (project.status === 'Completed') {
+        statusBadge.innerHTML = '<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium"><i class="fas fa-check-circle mr-1"></i>Completed</span>';
+        document.getElementById('timeline-progress').style.display = 'none';
+        document.getElementById('timeline-completed').style.display = 'flex';
+      } else {
+        statusBadge.innerHTML = '<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium"><i class="fas fa-clock mr-1"></i>Pending</span>';
+      }
+
+      // Update property information
+      document.getElementById('property-address').textContent = project.address;
+      document.getElementById('development-desc').textContent = project.development;
+      document.getElementById('focus-area').textContent = project.focus;
+      document.getElementById('project-notes').textContent = project.notes;
+
+      // Update client information
+      document.getElementById('client-name').textContent = project.client;
+      document.getElementById('client-email').textContent = project.clientEmail;
+      document.getElementById('client-phone').textContent = project.clientPhone;
+
+      // Update employee information
+      document.getElementById('employee-initials').textContent = project.employeeInitials;
+      document.getElementById('employee-name').textContent = project.employeeName;
+      document.getElementById('employee-email').textContent = project.employeeEmail;
+
+      // Update timeline
+      document.getElementById('timeline-created').textContent = project.date;
+
+      // Update button links
+      document.getElementById('edit-project-btn').href = `edit-project.html?id=${projectId}`;
+      document.getElementById('download-report-btn').href = project.status === 'Completed' ? '#' : '#';
+      
+      // Delete button functionality
+      document.getElementById('delete-project-btn').addEventListener('click', function() {
+        if (confirm(`Are you sure you want to delete project ${project.id}?`)) {
+          alert('Project deleted successfully!');
+          window.location.href = 'projects.html';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

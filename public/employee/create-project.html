@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Project | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-64 bg-white shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out fixed lg:relative z-30 h-full">
+    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+      <div class="flex items-center space-x-3">
+        <img src="../logo.svg" alt="Logo" class="h-8 w-8">
+        <span class="font-bold text-blue-800 text-sm">Employee Portal</span>
+      </div>
+      <button id="sidebar-close" class="lg:hidden text-gray-500 hover:text-gray-700">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mt-4">
+      <div class="px-4 space-y-2">
+        <a href="dashboard.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="projects.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-folder"></i>
+          <span>Projects</span>
+        </a>
+        <a href="create-project.html" class="flex items-center space-x-3 text-blue-800 bg-blue-50 font-semibold py-3 px-4 rounded-lg">
+          <i class="fas fa-plus-circle"></i>
+          <span>Create Project</span>
+        </a>
+        <a href="profile.html" class="flex items-center space-x-3 text-gray-600 hover:text-blue-800 hover:bg-blue-50 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="../login.html" class="flex items-center space-x-3 text-orange-500 hover:text-orange-600 font-semibold py-3 px-4 rounded-lg transition-colors">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+  
+  <!-- Overlay for mobile -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden hidden"></div>
+  
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col lg:ml-0">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-4">
+        <div class="flex items-center space-x-4">
+          <button id="sidebar-toggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <h1 class="text-2xl sm:text-3xl font-bold text-blue-800">Create New Project</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="hidden sm:block">
+            <span class="text-sm text-gray-500">Welcome,</span>
+            <span class="font-semibold text-gray-700">John Doe</span>
+          </div>
+          <div class="relative">
+            <button class="flex items-center space-x-2 text-gray-700 hover:text-gray-900 focus:outline-none">
+              <div class="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center">
+                <span class="text-white text-sm font-medium">JD</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6">
+      <!-- Breadcrumb -->
+      <nav class="flex mb-6" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-4">
+          <li>
+            <a href="dashboard.html" class="text-gray-400 hover:text-gray-600">
+              <i class="fas fa-home"></i>
+            </a>
+          </li>
+          <li>
+            <div class="flex items-center">
+              <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+              <span class="text-gray-700 font-medium">Create Project</span>
+            </div>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Form Container -->
+      <div class="max-w-4xl mx-auto">
+        <form action="loader.html" method="get" class="space-y-6">
+          <!-- Property Information Card -->
+          <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+              <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+                <i class="fas fa-building mr-3 text-blue-600"></i>
+                Property Information
+              </h3>
+            </div>
+            <div class="p-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                  <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Property Address *</label>
+                  <input type="text" id="address" name="address" required
+                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="e.g., 123 Main Street, Sydney NSW 2000">
+                </div>
+                <div class="md:col-span-2">
+                  <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Development Description *</label>
+                  <input type="text" id="description" name="description" required
+                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="e.g., Single storey granny flat, Two storey extension">
+                </div>
+                <div>
+                  <label for="area" class="block text-sm font-medium text-gray-700 mb-2">Specific Area to Focus</label>
+                  <select id="area" name="area"
+                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="">Select focus area...</option>
+                    <option value="zoning">Zoning compliance</option>
+                    <option value="heritage">Heritage considerations</option>
+                    <option value="environmental">Environmental factors</option>
+                    <option value="building-codes">Building codes</option>
+                    <option value="setbacks">Setback requirements</option>
+                    <option value="parking">Parking requirements</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="urgency" class="block text-sm font-medium text-gray-700 mb-2">Priority Level</label>
+                  <select id="urgency" name="urgency"
+                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="standard">Standard (5-7 days)</option>
+                    <option value="urgent">Urgent (2-3 days)</option>
+                    <option value="express">Express (24 hours)</option>
+                  </select>
+                </div>
+                <div class="md:col-span-2">
+                  <label for="notes" class="block text-sm font-medium text-gray-700 mb-2">Additional Notes</label>
+                  <textarea id="notes" name="notes" rows="4"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="Any additional information, special requirements, or concerns..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client Information Card -->
+          <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+              <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+                <i class="fas fa-user mr-3 text-green-600"></i>
+                Client Information
+              </h3>
+            </div>
+            <div class="p-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="firstname" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                  <input type="text" id="firstname" name="firstname" required
+                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="First name">
+                </div>
+                <div>
+                  <label for="lastname" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                  <input type="text" id="lastname" name="lastname" required
+                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="Last name">
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                  <input type="email" id="email" name="email" required
+                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="client@email.com">
+                </div>
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                  <input type="tel" id="phone" name="phone" required
+                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="0400 000 000">
+                </div>
+                <div class="md:col-span-2">
+                  <label for="client-address" class="block text-sm font-medium text-gray-700 mb-2">Mailing Address</label>
+                  <input type="text" id="client-address" name="client-address"
+                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="Client's mailing address (if different from property)">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-end pt-4">
+            <a href="dashboard.html" 
+               class="px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition-colors text-center">
+              Cancel
+            </a>
+            <button type="button" 
+                    class="px-6 py-3 text-white font-semibold rounded-lg hover:shadow-lg transition-colors"
+                    style="background-color: #6b7280; border: 2px solid #6b7280;">
+              Save as Draft
+            </button>
+            <button type="submit" 
+                    class="px-8 py-3 text-white font-semibold rounded-lg hover:shadow-lg transition-colors flex items-center justify-center"
+                    id="generate-report-btn"
+                    style="background-color: #f97316; border: 2px solid #f97316;">
+              <i class="fas fa-magic mr-2"></i>
+              Generate AI Report
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Sidebar toggle functionality
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarClose = document.getElementById('sidebar-close');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      sidebarOverlay.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      sidebarOverlay.classList.add('hidden');
+    }
+
+    sidebarToggle.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar when clicking on main content on mobile
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth < 1024) {
+        if (!sidebar.contains(e.target) && !sidebarToggle.contains(e.target)) {
+          closeSidebar();
+        }
+      }
+    });
+
+    // Form validation and AI report generation
+    const form = document.getElementById('project-form');
+    const generateBtn = document.getElementById('generate-report-btn');
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const requiredFields = form.querySelectorAll('input[required], select[required], textarea[required]');
+      let isValid = true;
+      
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          isValid = false;
+          field.classList.add('border-red-500');
+        } else {
+          field.classList.remove('border-red-500');
+        }
+      });
+      
+      if (!isValid) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // Show loading and redirect to AI processing
+      generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating Report...';
+      generateBtn.disabled = true;
+
+      // Collect form data for AI prompt
+      const formData = new FormData(form);
+      const aiPrompt = `Property: ${formData.get('property-address')}, Development: ${formData.get('development-description')}, Focus: ${formData.get('specific-area')}, Client: ${formData.get('client-name')}`;
+      
+      // Simulate processing delay then redirect to loader
+      setTimeout(() => {
+        window.location.href = `loader.html?prompt=${encodeURIComponent(aiPrompt)}`;
+      }, 1000);
+    });
+
+    // Save as Draft functionality
+    document.querySelector('button[type="button"]').addEventListener('click', function() {
+      const formData = new FormData(form);
+      localStorage.setItem('project-draft', JSON.stringify(Object.fromEntries(formData)));
+      alert('Project saved as draft!');
+    });
+
+    // Load draft if exists
+    window.addEventListener('load', function() {
+      const draft = localStorage.getItem('project-draft');
+      if (draft) {
+        const draftData = JSON.parse(draft);
+        Object.keys(draftData).forEach(key => {
+          const field = form.querySelector(`[name="${key}"]`);
+          if (field) {
+            field.value = draftData[key];
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

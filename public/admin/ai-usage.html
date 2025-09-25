@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Usage Breakdown - Council Approval Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+  <!-- Loader -->
+  <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+    <div class="text-center">
+      <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-green-500 mx-auto"></div>
+      <p class="mt-4 text-gray-600 font-semibold">Loading AI Usage Analytics...</p>
+    </div>
+  </div>
+
+  <!-- Sidebar Container -->
+  <div id="admin-sidebar"></div>
+  
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-w-0" id="app" style="display: none;">
+    <!-- Header Container -->
+    <div id="admin-header"></div>
+    
+    <!-- Page Content -->
+    <div class="flex-1 p-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Page Header -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-3xl font-bold text-gray-900">AI Usage Breakdown</h1>
+              <p class="text-gray-600">Monitor AI service usage, costs, and performance metrics</p>
+            </div>
+            <div class="flex space-x-3">
+              <select id="time-range" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <option value="today">Today</option>
+                <option value="week">Last 7 Days</option>
+                <option value="month">Last 30 Days</option>
+                <option value="quarter">Last 90 Days</option>
+              </select>
+              <button id="export-analytics" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+                <i class="fas fa-download mr-2"></i>Export Report
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+          <!-- Total API Calls -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center">
+              <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                <i class="fas fa-robot text-xl"></i>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Total API Calls</p>
+                <p class="text-2xl font-bold text-gray-900">15,847</p>
+                <p class="text-sm text-green-600 mt-1">
+                  <i class="fas fa-arrow-up mr-1"></i>+12.5% from last month
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Token Usage -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center">
+              <div class="p-3 rounded-full bg-green-100 text-green-600">
+                <i class="fas fa-coins text-xl"></i>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Tokens Consumed</p>
+                <p class="text-2xl font-bold text-gray-900">2.4M</p>
+                <p class="text-sm text-green-600 mt-1">
+                  <i class="fas fa-arrow-up mr-1"></i>+8.3% from last month
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Total Cost -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center">
+              <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                <i class="fas fa-dollar-sign text-xl"></i>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Total Cost</p>
+                <p class="text-2xl font-bold text-gray-900">$1,847.32</p>
+                <p class="text-sm text-red-600 mt-1">
+                  <i class="fas fa-arrow-up mr-1"></i>+15.2% from last month
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Average Response Time -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center">
+              <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                <i class="fas fa-stopwatch text-xl"></i>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Avg Response Time</p>
+                <p class="text-2xl font-bold text-gray-900">2.8s</p>
+                <p class="text-sm text-green-600 mt-1">
+                  <i class="fas fa-arrow-down mr-1"></i>-5.1% from last month
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+          <!-- Usage by AI Service -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold text-gray-800">Usage by AI Service</h2>
+              <div class="text-sm text-gray-500">Last 30 Days</div>
+            </div>
+            <div class="h-80">
+              <canvas id="serviceUsageChart"></canvas>
+            </div>
+          </div>
+          
+          <!-- Token Consumption Over Time -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold text-gray-800">Token Consumption Trend</h2>
+              <div class="text-sm text-gray-500">Last 30 Days</div>
+            </div>
+            <div class="h-80">
+              <canvas id="tokenTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Analytics Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
+          <!-- Cost Breakdown -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Cost Breakdown</h2>
+            <div class="h-64">
+              <canvas id="costBreakdownChart"></canvas>
+            </div>
+          </div>
+          
+          <!-- Response Time Distribution -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Response Time Distribution</h2>
+            <div class="h-64">
+              <canvas id="responseTimeChart"></canvas>
+            </div>
+          </div>
+          
+          <!-- Success Rate -->
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Success Rate by Service</h2>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1">
+                  <span>OpenAI GPT-4</span>
+                  <span>98.7%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-green-500 h-2 rounded-full" style="width: 98.7%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1">
+                  <span>Claude 3 Opus</span>
+                  <span>97.4%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-blue-500 h-2 rounded-full" style="width: 97.4%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1">
+                  <span>GPT-3.5 Turbo</span>
+                  <span>99.2%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-purple-500 h-2 rounded-full" style="width: 99.2%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1">
+                  <span>Claude 3 Sonnet</span>
+                  <span>96.8%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-yellow-500 h-2 rounded-full" style="width: 96.8%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Tables -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <!-- Top Consumers -->
+          <div class="bg-white rounded-lg shadow-md">
+            <div class="p-6 border-b border-gray-200">
+              <h2 class="text-xl font-bold text-gray-800">Top API Consumers</h2>
+            </div>
+            <div class="p-6">
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead>
+                    <tr class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th class="pb-3">Employee</th>
+                      <th class="pb-3">Calls</th>
+                      <th class="pb-3">Tokens</th>
+                      <th class="pb-3">Cost</th>
+                    </tr>
+                  </thead>
+                  <tbody class="space-y-2">
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">John Smith</td>
+                      <td class="py-3 text-sm text-gray-600">1,247</td>
+                      <td class="py-3 text-sm text-gray-600">186K</td>
+                      <td class="py-3 text-sm text-gray-600">$142.50</td>
+                    </tr>
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">Sarah Johnson</td>
+                      <td class="py-3 text-sm text-gray-600">1,034</td>
+                      <td class="py-3 text-sm text-gray-600">154K</td>
+                      <td class="py-3 text-sm text-gray-600">$118.20</td>
+                    </tr>
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">Mike Chen</td>
+                      <td class="py-3 text-sm text-gray-600">892</td>
+                      <td class="py-3 text-sm text-gray-600">132K</td>
+                      <td class="py-3 text-sm text-gray-600">$98.40</td>
+                    </tr>
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">Lisa Davis</td>
+                      <td class="py-3 text-sm text-gray-600">756</td>
+                      <td class="py-3 text-sm text-gray-600">98K</td>
+                      <td class="py-3 text-gray-600">$75.80</td>
+                    </tr>
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">Tom Wilson</td>
+                      <td class="py-3 text-sm text-gray-600">623</td>
+                      <td class="py-3 text-sm text-gray-600">87K</td>
+                      <td class="py-3 text-sm text-gray-600">$62.15</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model Performance -->
+          <div class="bg-white rounded-lg shadow-md">
+            <div class="p-6 border-b border-gray-200">
+              <h2 class="text-xl font-bold text-gray-800">Model Performance Comparison</h2>
+            </div>
+            <div class="p-6">
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead>
+                    <tr class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th class="pb-3">Model</th>
+                      <th class="pb-3">Avg Response</th>
+                      <th class="pb-3">Success Rate</th>
+                      <th class="pb-3">Cost/1K Tokens</th>
+                    </tr>
+                  </thead>
+                  <tbody class="space-y-2">
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">GPT-4</td>
+                      <td class="py-3 text-sm text-gray-600">3.2s</td>
+                      <td class="py-3 text-sm text-green-600">98.7%</td>
+                      <td class="py-3 text-sm text-gray-600">$0.03</td>
+                    </tr>
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">Claude 3 Opus</td>
+                      <td class="py-3 text-sm text-gray-600">2.8s</td>
+                      <td class="py-3 text-sm text-green-600">97.4%</td>
+                      <td class="py-3 text-sm text-gray-600">$0.015</td>
+                    </tr>
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">GPT-3.5 Turbo</td>
+                      <td class="py-3 text-sm text-gray-600">1.9s</td>
+                      <td class="py-3 text-sm text-green-600">99.2%</td>
+                      <td class="py-3 text-sm text-gray-600">$0.002</td>
+                    </tr>
+                    <tr class="border-t border-gray-100">
+                      <td class="py-3 text-sm font-medium text-gray-900">Claude 3 Sonnet</td>
+                      <td class="py-3 text-sm text-gray-600">2.4s</td>
+                      <td class="py-3 text-sm text-yellow-600">96.8%</td>
+                      <td class="py-3 text-sm text-gray-600">$0.003</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="components/admin-layout.js"></script>
+  <script>
+    // Chart instances
+    let serviceUsageChart, tokenTrendChart, costBreakdownChart, responseTimeChart;
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeAdminLayout('ai-usage');
+      
+      // Hide loader and show content
+      setTimeout(() => {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        initializeCharts();
+      }, 500);
+      
+      // Event listeners
+      document.getElementById('time-range').addEventListener('change', updateCharts);
+      document.getElementById('export-analytics').addEventListener('click', exportAnalytics);
+    });
+
+    function initializeCharts() {
+      // Service Usage Pie Chart
+      const serviceCtx = document.getElementById('serviceUsageChart').getContext('2d');
+      serviceUsageChart = new Chart(serviceCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['OpenAI GPT-4', 'Claude 3 Opus', 'GPT-3.5 Turbo', 'Claude 3 Sonnet'],
+          datasets: [{
+            data: [42, 28, 20, 10],
+            backgroundColor: ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+
+      // Token Trend Line Chart
+      const tokenCtx = document.getElementById('tokenTrendChart').getContext('2d');
+      tokenTrendChart = new Chart(tokenCtx, {
+        type: 'line',
+        data: {
+          labels: Array.from({length: 30}, (_, i) => `Day ${i + 1}`),
+          datasets: [{
+            label: 'Tokens Used',
+            data: Array.from({length: 30}, () => Math.floor(Math.random() * 100000) + 50000),
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return (value / 1000) + 'K';
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Cost Breakdown Pie Chart
+      const costCtx = document.getElementById('costBreakdownChart').getContext('2d');
+      costBreakdownChart = new Chart(costCtx, {
+        type: 'pie',
+        data: {
+          labels: ['GPT-4', 'Claude 3 Opus', 'GPT-3.5 Turbo', 'Claude 3 Sonnet'],
+          datasets: [{
+            data: [785, 521, 342, 199],
+            backgroundColor: ['#ef4444', '#3b82f6', '#10b981', '#f59e0b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                generateLabels: function(chart) {
+                  const data = chart.data;
+                  return data.labels.map((label, i) => ({
+                    text: `${label}: $${data.datasets[0].data[i]}`,
+                    fillStyle: data.datasets[0].backgroundColor[i]
+                  }));
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Response Time Bar Chart
+      const responseCtx = document.getElementById('responseTimeChart').getContext('2d');
+      responseTimeChart = new Chart(responseCtx, {
+        type: 'bar',
+        data: {
+          labels: ['0-1s', '1-2s', '2-3s', '3-4s', '4-5s', '5s+'],
+          datasets: [{
+            label: 'Requests',
+            data: [1250, 3400, 5600, 2800, 1200, 500],
+            backgroundColor: '#8b5cf6',
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    }
+
+    function updateCharts() {
+      // Update all charts with new data based on time range
+      // This would fetch real data in a production environment
+      
+      // Update service usage chart
+      serviceUsageChart.data.datasets[0].data = [
+        Math.floor(Math.random() * 50) + 30,
+        Math.floor(Math.random() * 30) + 20,
+        Math.floor(Math.random() * 25) + 15,
+        Math.floor(Math.random() * 15) + 5
+      ];
+      serviceUsageChart.update();
+
+      // Update token trend chart
+      const days = document.getElementById('time-range').value === 'today' ? 1 : 
+                   document.getElementById('time-range').value === 'week' ? 7 : 
+                   document.getElementById('time-range').value === 'month' ? 30 : 90;
+      
+      tokenTrendChart.data.labels = Array.from({length: days}, (_, i) => `Day ${i + 1}`);
+      tokenTrendChart.data.datasets[0].data = Array.from({length: days}, () => 
+        Math.floor(Math.random() * 100000) + 50000
+      );
+      tokenTrendChart.update();
+
+      // Update other charts...
+      costBreakdownChart.update();
+      responseTimeChart.update();
+    }
+
+    function exportAnalytics() {
+      const button = document.getElementById('export-analytics');
+      button.disabled = true;
+      button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating Report...';
+      
+      setTimeout(() => {
+        // Simulate report generation
+        const reportData = {
+          period: document.getElementById('time-range').value,
+          totalCalls: 15847,
+          totalTokens: 2400000,
+          totalCost: 1847.32,
+          avgResponseTime: 2.8,
+          generatedAt: new Date().toISOString()
+        };
+        
+        const blob = new Blob([JSON.stringify(reportData, null, 2)], {
+          type: 'application/json'
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ai_usage_report_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-download mr-2"></i>Export Report';
+        
+        // Show success message
+        const successDiv = document.createElement('div');
+        successDiv.className = 'fixed top-4 right-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-lg z-50';
+        successDiv.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Analytics report exported successfully!';
+        document.body.appendChild(successDiv);
+        
+        setTimeout(() => {
+          successDiv.remove();
+        }, 3000);
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

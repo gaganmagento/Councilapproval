@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Council Approval AI-PPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <div class="bg-white rounded-2xl shadow-xl p-8">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <img src="logo.svg" alt="Council Approval Logo" class="h-16 mx-auto mb-4">
+        <h2 class="text-3xl font-bold text-gray-900">Welcome Back</h2>
+        <p class="mt-2 text-sm text-gray-600">Sign in to your account</p>
+      </div>
+
+      <!-- Login Form -->
+      <form action="employee/dashboard.html" method="get" class="space-y-6">
+        <div>
+          <label for="username" class="sr-only">Username</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-user text-gray-400"></i>
+            </div>
+            <input id="username" name="username" type="text" required 
+                   class="appearance-none relative block w-full px-3 py-3 pl-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:z-10 sm:text-sm" 
+                   placeholder="Username">
+          </div>
+        </div>
+        
+        <div>
+          <label for="password" class="sr-only">Password</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-lock text-gray-400"></i>
+            </div>
+            <input id="password" name="password" type="password" required 
+                   class="appearance-none relative block w-full px-3 py-3 pl-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:z-10 sm:text-sm" 
+                   placeholder="Password">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <input id="remember-me" name="remember-me" type="checkbox" 
+                   class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+            <label for="remember-me" class="ml-2 block text-sm text-gray-900">
+              Remember me
+            </label>
+          </div>
+
+          <div class="text-sm">
+            <a href="forgot-password.html" class="font-medium text-blue-600 hover:text-blue-500">
+              Forgot your password?
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" 
+                  class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-800 hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200">
+            <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+              <i class="fas fa-sign-in-alt group-hover:text-blue-300"></i>
+            </span>
+            Sign in
+          </button>
+        </div>
+
+        <!-- Role Selection for Demo -->
+        <div class="mt-6 pt-6 border-t border-gray-200">
+          <p class="text-center text-sm text-gray-600 mb-4">Demo Access:</p>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="employee/dashboard.html" 
+               class="w-full flex justify-center py-2 px-4 border border-blue-800 text-sm font-medium rounded-lg text-blue-800 bg-white hover:bg-blue-50 transition-colors duration-200">
+              Employee Portal
+            </a>
+            <a href="admin/dashboard.html" 
+               class="w-full flex justify-center py-2 px-4 border border-green-500 text-sm font-medium rounded-lg text-green-500 bg-white hover:bg-green-50 transition-colors duration-200">
+              Admin Portal
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Back to Home -->
+    <div class="text-center">
+      <a href="index.html" class="text-blue-600 hover:text-blue-500 text-sm font-medium">
+        <i class="fas fa-arrow-left mr-1"></i>
+        Back to Home
+      </a>
+    </div>
+  </div>
+</body>
+</html>
